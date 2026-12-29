@@ -1,0 +1,34 @@
+{
+    "name": "hospital-management-system",
+    "version": "2.0.0",
+    "private": true,
+    "description": "Full-stack hospital management system: React + TypeScript dashboard and Node.js + Express + MongoDB API",
+    "workspaces": [
+        "packages/*",
+        "apps/*"
+    ],
+    "engines": {
+        "node": ">=22"
+    },
+    "scripts": {
+        "postinstall": "npm run build -w @hms/shared",
+        "dev": "concurrently -n api,web -c blue,magenta \"npm:dev:api\" \"npm:dev:web\"",
+        "dev:api": "npm run dev -w @hms/api",
+        "dev:web": "npm run dev -w @hms/web",
+        "build": "npm run build -w @hms/shared && npm run build -w @hms/api && npm run build -w @hms/web",
+        "lint": "npm run lint --workspaces",
+        "typecheck": "npm run typecheck --workspaces",
+        "test": "npm run test --workspaces",
+        "format": "prettier --write .",
+        "format:check": "prettier --check .",
+        "seed": "npm run seed -w @hms/api",
+        "seed:demo": "npm run seed -w @hms/api -- --demo",
+        "test:e2e": "npm run test:e2e -w @hms/web"
+    },
+    "author": "Neeraj Sharma",
+    "license": "MIT",
+    "devDependencies": {
+        "concurrently": "^10.1.0",
+        "prettier": "^3.10.3"
+    }
+}
